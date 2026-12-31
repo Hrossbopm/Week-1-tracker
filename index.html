@@ -59,66 +59,78 @@
 </div>
 <div id="list"></div>
 <script>
-const PLAN = [
-  { label:"D1", title:"Day 1 — Back & Biceps", ex:[
-    { name:"Wide grip pull-ups (3x failure)", rest:"90s", sets:[[0,15],[0,13],[0,12]] },
-    { name:"Wide chin-ups (3x failure)", rest:"90s", sets:[[0,15],[0,13],[0,12]] },
-    { name:"Dumbbell rows", rest:"2m", sets:[[55,20],[65,15],[75,12],[85,10]] },
-    { name:"One-arm pulldowns", rest:"90s", sets:[[40,15],[50,12],[60,10]] },
-    { name:"Dumbbell shrugs", rest:"60s", sets:[[50,25],[60,20],[70,15],[80,10]] },
-    { name:"Hammer curls", rest:"60s", sets:[[25,20],[35,15],[45,10],[50,8]] },
-    { name:"Curl 'n' press", rest:"90s", sets:[[30,20],[40,15],[50,10]] }
-  ]},
-  { label:"D2", title:"Day 2 — Chest & Triceps", ex:[
-    { name:"Incline DB press", rest:"2m", sets:[[55,20],[65,15],[75,12],[85,8]] },
-    { name:"Incline press", rest:"2m", sets:[[175,8],[175,8],[175,8]] },
-    { name:"Incline flye", rest:"90s", sets:[[25,20],[30,15],[40,12],[45,10]] },
-    { name:"Side lateral raises", rest:"60s", sets:[[25,20],[35,15],[45,10],[25,20]] },
-    { name:"Front raises", rest:"60s", sets:[[25,20],[35,15],[45,10]] },
-    { name:"Face pulls", rest:"60s", sets:[[85,15],[85,15],[85,15]] },
-    { name:"Skull crushers", rest:"90s", sets:[[60,20],[70,15],[80,10]] },
-    { name:"Tricep kickbacks superset w/ dips to failure", rest:"60s", sets:[[25,20],[35,15],[45,10]] }
-  ]},
-  { label:"D3", title:"Day 3 — Legs & Core", ex:[
-    { name:"Toe touch", rest:"60s", sets:[[30,20],[40,15],[50,10]] },
-    { name:"Lunges (4x failure)", rest:"90s", sets:[[0,12],[0,12],[0,12],[0,12]] },
-    { name:"Deadlifts", rest:"3m", sets:[[165,20],[195,15],[225,10],[260,8]] },
-    { name:"Goblet squat", rest:"2m", sets:[[70,20],[85,15],[100,10]] },
-    { name:"Axe chop", rest:"60s", sets:[[50,20],[60,15],[70,10]] }
-  ]},
-  { label:"D4", title:"Day 4 — Rest", ex:[] },
-  { label:"D5", title:"Day 5 — Back & Biceps", ex:[
-    { name:"Close grip pull-ups (3x failure)", rest:"90s", sets:[[0,15],[0,13],[0,12]] },
-    { name:"TRX pull (3x failure)", rest:"90s", sets:[[0,15],[0,13],[0,12]] },
-    { name:"Upright rows", rest:"90s", sets:[[65,15],[85,10],[100,6],[65,15]] },
-    { name:"Seated cable rows", rest:"2m", sets:[[85,15],[110,10],[130,6],[85,15]] },
-    { name:"Rear delt flye", rest:"60s", sets:[[75,20],[95,15],[120,10],[75,20]] },
-    { name:"Shrugs", rest:"60s", sets:[[50,25],[60,20],[70,15],[80,10]] },
-    { name:"Seated curls", rest:"60s", sets:[[25,20],[30,15],[40,10],[45,10]] },
-    { name:"Preacher curls", rest:"60s", sets:[[50,20],[60,15],[70,10]] },
-    { name:"Wrist rollers (3x failure)", rest:"60s", sets:[[0,1],[0,1],[0,1]] }
-  ]},
-  { label:"D6", title:"Day 6 — Chest & Triceps", ex:[
-    { name:"Flat press", rest:"2m", sets:[[125,20],[145,15],[165,12],[185,10]] },
-    { name:"Close grip press or push-ups (3x failure)", rest:"90s", sets:[[0,15],[0,12],[0,10]] },
-    { name:"Flyes", rest:"90s", sets:[[115,20],[130,15],[150,12],[165,10]] },
-    { name:"Shoulder press", rest:"2m", sets:[[40,20],[50,15],[60,10],[65,10]] },
-    { name:"Side raise", rest:"60s", sets:[[25,20],[35,15],[45,10],[25,20]] },
-    { name:"Rope tricep extension", rest:"60s", sets:[[65,20],[75,15],[85,10],[95,10]] },
-    { name:"Keep hands up (3x failure)", rest:"60s", sets:[[0,1],[0,1],[0,1]] },
-    { name:"Diamond push-ups (3x failure)", rest:"60s", sets:[[0,15],[0,12],[0,10]] }
-  ]},
-  { label:"D7", title:"Day 7 — Legs", ex:[
-    { name:"Squats", rest:"3m", sets:[[175,20],[205,15],[235,12],[265,10]] },
-    { name:"Leg extension (3x failure)", rest:"90s", sets:[[105,15],[120,12],[135,10]] },
-    { name:"Leg curls (3x failure)", rest:"90s", sets:[[85,15],[100,12],[110,10]] },
-    { name:"Weighted burpees", rest:"90s", sets:[[0,10],[0,10],[0,10]] },
-    { name:"Calf raises (3x failure)", rest:"60s", sets:[[220,20],[250,15],[280,12]] }
-  ]}
-];
-const KEY = "wk1_tracker_v1";
+const RAW = `
+D1|Day 1 — Back & Biceps
+Wide grip pull-ups (3x failure)|90s|0x15,0x13,0x12
+Wide chin-ups (3x failure)|90s|0x15,0x13,0x12
+Dumbbell rows|2m|55x20,65x15,75x12,85x10
+One-arm pulldowns|90s|40x15,50x12,60x10
+Dumbbell shrugs|60s|50x25,60x20,70x15,80x10
+Hammer curls|60s|25x20,35x15,45x10,50x8
+Curl 'n' press|90s|30x20,40x15,50x10
+D2|Day 2 — Chest & Triceps
+Incline DB press|2m|55x20,65x15,75x12,85x8
+Incline press|2m|175x8,175x8,175x8
+Incline flye|90s|25x20,30x15,40x12,45x10
+Side lateral raises|60s|25x20,35x15,45x10,25x20
+Front raises|60s|25x20,35x15,45x10
+Face pulls|60s|85x15,85x15,85x15
+Skull crushers|90s|60x20,70x15,80x10
+Tricep kickbacks superset w/ dips to failure|60s|25x20,35x15,45x10
+D3|Day 3 — Legs & Core
+Toe touch|60s|30x20,40x15,50x10
+Lunges (4x failure)|90s|0x12,0x12,0x12,0x12
+Deadlifts|3m|165x20,195x15,225x10,260x8
+Goblet squat|2m|70x20,85x15,100x10
+Axe chop|60s|50x20,60x15,70x10
+D4|Day 4 — Rest
+D5|Day 5 — Back & Biceps
+Close grip pull-ups (3x failure)|90s|0x15,0x13,0x12
+TRX pull (3x failure)|90s|0x15,0x13,0x12
+Upright rows|90s|65x15,85x10,100x6,65x15
+Seated cable rows|2m|85x15,110x10,130x6,85x15
+Rear delt flye|60s|75x20,95x15,120x10,75x20
+Shrugs|60s|50x25,60x20,70x15,80x10
+Seated curls|60s|25x20,30x15,40x10,45x10
+Preacher curls|60s|50x20,60x15,70x10
+Wrist rollers (3x failure)|60s|0x1,0x1,0x1
+D6|Day 6 — Chest & Triceps
+Flat press|2m|125x20,145x15,165x12,185x10
+Close grip press or push-ups (3x failure)|90s|0x15,0x12,0x10
+Flyes|90s|115x20,130x15,150x12,165x10
+Shoulder press|2m|40x20,50x15,60x10,65x10
+Side raise|60s|25x20,35x15,45x10,25x20
+Rope tricep extension|60s|65x20,75x15,85x10,95x10
+Keep hands up (3x failure)|60s|0x1,0x1,0x1
+Diamond push-ups (3x failure)|60s|0x15,0x12,0x10
+D7|Day 7 — Legs
+Squats|3m|175x20,205x15,235x12,265x10
+Leg extension (3x failure)|90s|105x15,120x12,135x10
+Leg curls (3x failure)|90s|85x15,100x12,110x10
+Weighted burpees|90s|0x10,0x10,0x10
+Calf raises (3x failure)|60s|220x20,250x15,280x12
+`.trim();
+
+const PLAN = [];
+RAW.split("\n").forEach(line => {
+  const parts = line.split("|");
+  if (parts.length === 2) {
+    PLAN.push({ label: parts[0], title: parts[1], ex: [] });
+  } else if (parts.length === 3) {
+    const sets = parts[2].split(",").map(pair => {
+      const wr = pair.split("x");
+      return { w: Number(wr[0]), r: Number(wr[1]) };
+    });
+    PLAN[PLAN.length - 1].ex.push({ name: parts[0], rest: parts[1], sets: sets });
+  }
+});
+
+const KEY = "wk1_tracker_v2";
 function defaultState(){
-  return { day:0, data:PLAN.map(d => d.ex.map(e => e.sets.map(([w,r]) => ({w,r,done:false})))) };
+  return {
+    day: 0,
+    data: PLAN.map(d => d.ex.map(e => e.sets.map(s => ({ w: s.w, r: s.r, done: false }))))
+  };
 }
 let state = defaultState();
 try {
@@ -153,7 +165,7 @@ function stopTimer(){
   r.textContent = "0:00";
 }
 function resetDay(){
-  state.data[state.day] = PLAN[state.day].ex.map(e => e.sets.map(([w,r]) => ({w,r,done:false})));
+  state.data[state.day] = PLAN[state.day].ex.map(e => e.sets.map(s => ({ w: s.w, r: s.r, done: false })));
   save(); render();
 }
 function render(){
@@ -183,3 +195,33 @@ function render(){
   d.ex.forEach((ex, ei) => {
     const card = el("div", "card");
     const head = el("div", "card-head");
+    head.appendChild(el("div", "ex-name", ex.name));
+    head.appendChild(el("span", "badge", "Rest: " + ex.rest));
+    card.appendChild(head);
+    dayData[ei].forEach((s, si) => {
+      const row = el("div", "set-row");
+      row.appendChild(el("div", "set-num", "#" + (si + 1)));
+      const ws = el("div", "stepper");
+      const wm = el("button", "", "-");
+      wm.onclick = () => { s.w = Math.max(0, s.w - 5); save(); render(); };
+      const wp = el("button", "", "+");
+      wp.onclick = () => { s.w += 5; save(); render(); };
+      ws.append(wm, el("span", "", s.w + " lb"), wp);
+      const rs = el("div", "stepper");
+      const rm = el("button", "", "-");
+      rm.onclick = () => { s.r = Math.max(0, s.r - 1); save(); render(); };
+      const rp = el("button", "", "+");
+      rp.onclick = () => { s.r += 1; save(); render(); };
+      rs.append(rm, el("span", "", String(s.r)), rp);
+      const lb = el("button", "log-btn" + (s.done ? " logged" : ""), s.done ? "✓ Logged" : "✓ Log Set");
+      lb.onclick = () => { s.done = !s.done; save(); render(); };
+      row.append(ws, rs, lb);
+      card.appendChild(row);
+    });
+    list.appendChild(card);
+  });
+}
+render();
+</script>
+</body>
+</html>
